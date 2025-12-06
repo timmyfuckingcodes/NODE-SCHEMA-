@@ -1,10 +1,17 @@
-
 import { Sequelize } from "sequelize";
+import dotenv from "dotenv";
+dotenv.config();
 
-const sequelize = new Sequelize('NITHUB-DATABASE', 'postgres', '000000', {
-    host: 'localhost',
-    dialect:'postgres' /* one of 'mysql' | 'postgres' | 'sqlite' | 'mariadb' | 'mssql' | 'db2' | 'snowflake' | 'oracle' */
-  });
+const sequelize = new Sequelize(
+  process.env.DATABASE_NAME!,
+  process.env.DATABASE_USER!,
+  process.env.DATABASE_PASSWORD,
+  {
+    host: process.env.DATABASE_HOST,
+    dialect: "postgres",
+    port: Number(process.env.DATABASE_PORT),
+    logging: true,
+  }
+);
 
 export default sequelize;
-  
